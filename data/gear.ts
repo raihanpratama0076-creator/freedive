@@ -1,4 +1,4 @@
-/** Data katalog peralatan — produk & paket freediving. */
+/** Data katalog peralatan - produk & paket freediving. */
 
 export type GearCategory =
   | "Masker"
@@ -19,7 +19,7 @@ export interface GearProduct {
   imageAlt: string;
   /** Harga beli (IDR). */
   buyPrice: number;
-  /** Harga sewa per hari (IDR) — null jika tidak tersedia. */
+  /** Harga sewa per hari (IDR) - null jika tidak tersedia. */
   rentPricePerDay: number | null;
   /** Stok untuk beli / untuk sewa (data contoh). */
   buyStock: number;
@@ -61,8 +61,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Masker",
     image: G("mask.png"),
     imageAlt: "Masker freediving low volume lensa tempered glass",
-    buyPrice: 2400000,
-    rentPricePerDay: calcRental(2400000, 0.06),
+    buyPrice: 1650000,
+    rentPricePerDay: calcRental(1650000, 0.06),
     buyStock: 14,
     rentStock: 20,
     level: "Beginner",
@@ -93,8 +93,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Fins",
     image: G("fins.png"),
     imageAlt: "Long fins freediving bilah panjang fleksibel",
-    buyPrice: 3200000,
-    rentPricePerDay: calcRental(3200000, 0.055),
+    buyPrice: 2850000,
+    rentPricePerDay: calcRental(2850000, 0.055),
     buyStock: 16,
     rentStock: 22,
     level: "Beginner",
@@ -109,8 +109,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Fins",
     image: G("fins.png"),
     imageAlt: "Bifins serat karbon freediving performa tinggi",
-    buyPrice: 8900000,
-    rentPricePerDay: calcRental(8900000, 0.05),
+    buyPrice: 8500000,
+    rentPricePerDay: calcRental(8500000, 0.05),
     buyStock: 8,
     rentStock: 12,
     level: "Advanced",
@@ -125,8 +125,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Wetsuit",
     image: G("wetsuit.png"),
     imageAlt: "Wetsuit open-cell 3mm dua bagian",
-    buyPrice: 4900000,
-    rentPricePerDay: calcRental(4900000, 0.05),
+    buyPrice: 4800000,
+    rentPricePerDay: calcRental(4800000, 0.05),
     buyStock: 10,
     rentStock: 18,
     level: "Beginner",
@@ -141,8 +141,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Pemberat",
     image: G("weight-belt.png"),
     imageAlt: "Sabuk pemberat karet elastis dengan gesper quick-release",
-    buyPrice: 420000,
-    rentPricePerDay: calcRental(420000, 0.065),
+    buyPrice: 450000,
+    rentPricePerDay: calcRental(450000, 0.065),
     buyStock: 18,
     rentStock: 25,
     level: "Beginner",
@@ -157,8 +157,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Pemberat",
     image: G("weight-belt.png"),
     imageAlt: "Neck weight freediving pemberat leher fleksibel",
-    buyPrice: 650000,
-    rentPricePerDay: calcRental(650000, 0.07),
+    buyPrice: 750000,
+    rentPricePerDay: calcRental(750000, 0.07),
     buyStock: 12,
     rentStock: 15,
     level: "Advanced",
@@ -173,8 +173,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Keselamatan",
     image: G("dry-bag.png"),
     imageAlt: "Safety lanyard dengan swivel lock dan pisau selam kompak",
-    buyPrice: 820000,
-    rentPricePerDay: calcRental(820000, 0.07),
+    buyPrice: 850000,
+    rentPricePerDay: calcRental(850000, 0.07),
     buyStock: 20,
     rentStock: 25,
     level: "Beginner",
@@ -189,8 +189,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Keselamatan",
     image: G("dry-bag.png"),
     imageAlt: "Pelampung dive buoy oranye cerah dengan tali penambat",
-    buyPrice: 1800000,
-    rentPricePerDay: calcRental(1800000, 0.06),
+    buyPrice: 1850000,
+    rentPricePerDay: calcRental(1850000, 0.06),
     buyStock: 15,
     rentStock: 18,
     level: "Beginner",
@@ -205,8 +205,8 @@ export const GEAR_PRODUCTS: GearProduct[] = [
     category: "Elektronik",
     image: G("dive-computer.png"),
     imageAlt: "Komputer jam selam freediving digital",
-    buyPrice: 18000000,
-    rentPricePerDay: calcRental(18000000, 0.05),
+    buyPrice: 14500000,
+    rentPricePerDay: calcRental(14500000, 0.05),
     buyStock: 8,
     rentStock: 12,
     level: "Advanced",
@@ -225,13 +225,13 @@ export const GEAR_PACKAGES: GearPackage[] = [
     image: G("pkg-essential.png"),
     imageAlt: "Tampilan atas peralatan freediving dasar: masker, snorkel, dan bifins",
     items: ["Masker low-volume", "Snorkel simpel", "Long fins", "Sabuk pemberat (karet)"],
-    buyPrice: 5500000,
-    rentPricePerDay: calcRental(5500000, 0.065),
+    buyPrice: 4950000,
+    rentPricePerDay: calcRental(4950000, 0.065),
     rentStock: 8,
     level: "Beginner",
     rentDurationNote: "Ideal untuk trip 1–3 hari",
     description:
-      "Perlengkapan pribadi dalam satu paket praktis — masker, snorkel, dan fins yang sesuai dengan wajah dan kakimu. Tiga item yang sebaiknya dimiliki setiap freediver.",
+      "Perlengkapan pribadi dalam satu paket praktis - masker, snorkel, dan fins yang sesuai dengan wajah dan kakimu. Tiga item yang sebaiknya dimiliki setiap freediver.",
     featured: true,
   },
   {
@@ -268,8 +268,8 @@ export const GEAR_PACKAGES: GearPackage[] = [
       "Pisau dan lanyard",
       "Pelampung / dive buoy",
     ],
-    buyPrice: 23000000,
-    rentPricePerDay: calcRental(23000000, 0.05),
+    buyPrice: 24500000,
+    rentPricePerDay: calcRental(24500000, 0.05),
     rentStock: 3,
     level: "Advanced",
     rentDurationNote: "Ideal untuk workshop & kompetisi",

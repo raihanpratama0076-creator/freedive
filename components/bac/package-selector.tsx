@@ -110,7 +110,7 @@ function PackageDialog({
                   }`}
                 >
                   <span className="block text-[10px] font-bold tracking-wider text-foam-100/50">
-                    BELI — MILIK SENDIRI
+                    BELI - MILIK SENDIRI
                   </span>
                   <span className="block font-display text-lg font-bold text-lagoon-300">
                     {formatIDR(pkg.buyPrice)}
@@ -126,7 +126,7 @@ function PackageDialog({
                   }`}
                 >
                   <span className="block text-[10px] font-bold tracking-wider text-foam-100/50">
-                    SEWA — PER HARI
+                    SEWA - PER HARI
                   </span>
                   <span className="block font-display text-lg font-bold text-reef-300">
                     {formatIDR(pkg.rentPricePerDay)}
@@ -157,10 +157,12 @@ function PackageDialog({
                     });
                     onClose();
                     toast.success(`${pkg.name} ditambahkan ke keranjang`, {
+                      id: "cart-add",
+                      duration: 2000,
                       description:
                         picked === "rent"
-                          ? "Mode sewa — tentukan tanggalmu di keranjang."
-                          : "Mode beli — paket lengkap ini milikmu.",
+                          ? "Mode sewa - tentukan tanggalmu di keranjang."
+                          : "Mode beli - paket lengkap ini milikmu.",
                       action: { label: "Lihat keranjang", onClick: () => setOpen(true) },
                     });
                   }}
@@ -205,7 +207,7 @@ function PackageCard({
       quantity: 1,
     });
     toast.success(`${pkg.name} ditambahkan sebagai sewa`, {
-      description: "Pilih tanggal sewamu di keranjang — atau beralih ke mode beli.",
+      description: "Pilih tanggal sewamu di keranjang - atau beralih ke mode beli.",
       action: { label: "Lihat keranjang", onClick: () => setOpen(true) },
     });
   };

@@ -13,7 +13,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
     <Link
       href="#home"
       className="group flex items-center gap-2.5"
-      aria-label="EVERY DIVE  — kembali ke atas"
+      aria-label="EVERY DIVE  - kembali ke atas"
     >
       <span className="flex items-center gap-1.5 transition-transform duration-300 group-hover:scale-105">
         <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-lagoon-300/40 bg-abyss-900">
@@ -75,7 +75,7 @@ export function Navbar() {
     };
   }, []);
 
-  // Scrollspy — highlight the section currently in view
+  // Scrollspy - highlight the section currently in view
   useEffect(() => {
     const ids = NAV_LINKS.map((l) => l.href.slice(1));
     const observer = new IntersectionObserver(

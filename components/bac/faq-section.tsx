@@ -73,7 +73,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const talkToTeam = () => {
-    toast.success("Tim kami siap membantu — demo", {
+    toast.success("Tim kami siap membantu - demo", {
       description:
         "Di website operasional, tombol ini akan membuka obrolan langsung dengan kru BAC. Untuk saat ini, kirimkan email ke hello@blueabyss. dan tim kami akan membalas dalam 1 hari.",
     });
@@ -94,7 +94,6 @@ export function FaqSection() {
           <Reveal className="lg:col-span-2">
             <div className="lg:sticky lg:top-28">
               <p className="mb-4 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300">
-                <span className="h-px w-10 bg-lagoon-300/70" />
                 FAQ
               </p>
               <h2 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-foam-50 sm:text-5xl">
@@ -119,7 +118,7 @@ export function FaqSection() {
                     Masih ada pertanyaan?
                   </span>
                   <span className="block text-xs text-foam-100/60">
-                    Hubungi tim kami — kami membalas cepat.
+                    Hubungi tim kami - kami membalas cepat.
                   </span>
                 </span>
               </button>

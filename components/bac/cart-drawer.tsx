@@ -24,6 +24,8 @@ import {
 import { formatIDR, rentDays, todayISO, formatDateLabel } from "@/lib/format";
 import { toast } from "sonner";
 import { useEscapeKey } from "@/lib/use-escape-key";
+import { buildCartWhatsAppUrl } from "@/lib/whatsapp";
+import { MessageCircle } from "lucide-react";
 
 function RentDatePicker({ item }: { item: CartItem }) {
   const updateRentDates = useCartStore((s) => s.updateRentDates);
@@ -178,6 +180,7 @@ function CartLine({ item }: { item: CartItem }) {
 
 export function CartDrawer() {
   const { items, isOpen, setOpen, clear } = useCartStore();
+  const [customerName, setCustomerName] = useState("");
   const [checkoutState, setCheckoutState] = useState<
     "idle" | "processing" | "done"
   >("idle");
@@ -200,17 +203,20 @@ export function CartDrawer() {
       return;
     }
     setCheckoutState("processing");
-    // Simulated checkout — no payment gateway is connected (honest demo).
+
     setTimeout(() => {
+      const waUrl = buildCartWhatsAppUrl(items, subtotal, customerName);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
       setCheckoutState("done");
-    }, 1400);
+      toast.success("Membuka WhatsApp untuk mengirim rincian pesanan!");
+    }, 600);
   };
 
   const resetAfterDone = () => {
     clear();
     setCheckoutState("idle");
     setOpen(false);
-    toast.success("Ringkasan pemesanan tersimpan secara lokal — sampai jumpa di dive shop!");
+    toast.success("Ringkasan pemesanan tersimpan secara lokal - sampai jumpa di dive shop!");
   };
 
   return (
@@ -269,25 +275,32 @@ export function CartDrawer() {
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                  className="grid h-20 w-20 place-items-center rounded-full bg-lagoon-400/15 text-lagoon-300"
+                  className="grid h-20 w-20 place-items-center rounded-full bg-emerald-500/20 text-emerald-400"
                 >
-                  <CheckCircle2 className="h-10 w-10" strokeWidth={1.6} />
+                  <MessageCircle className="h-10 w-10" strokeWidth={1.8} />
                 </motion.div>
                 <h3 className="font-display text-2xl font-bold text-foam-50">
-                  Ringkasan Pesanan Dibuat
+                  Pesanan Dikirim ke WhatsApp!
                 </h3>
                 <p className="text-sm leading-relaxed text-foam-100/70">
-                  Demo ini <strong className="text-foam-50">tidak</strong> memproses
-                  pembayaran riil — tidak ada transaksi uang dan belum ada
-                  konfirmasi dengan dive shop. Dalam sistem operasional, langkah
-                  ini akan terhubung ke sistem pemesanan & pembayaran kami.
+                  Rincian pesanan beserta detail harga, jumlah, dan periode sewa telah disiapkan di chat WhatsApp. Tim EVERY DIVE · BAC akan segera merespons konfirmasi ketersediaan & pembayaran Anda.
                 </p>
-                <button
-                  onClick={resetAfterDone}
-                  className="mt-2 rounded-full bg-lagoon-400 px-6 py-3 text-sm font-bold text-abyss-950 transition-colors hover:bg-lagoon-300"
-                >
-                  Lanjutkan belanja
-                </button>
+                <div className="flex flex-col gap-2 w-full mt-2">
+                  <a
+                    href={buildCartWhatsAppUrl(items, subtotal, customerName)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-400"
+                  >
+                    <MessageCircle className="h-4 w-4" /> Buka WhatsApp Lagi
+                  </a>
+                  <button
+                    onClick={resetAfterDone}
+                    className="rounded-full border border-foam-50/20 px-6 py-2.5 text-xs font-semibold text-foam-100/80 transition-colors hover:bg-foam-50/10"
+                  >
+                    Selesai & Bersihkan Keranjang
+                  </button>
+                </div>
               </div>
             ) : items.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
@@ -298,7 +311,7 @@ export function CartDrawer() {
                   Keranjangmu kosong
                 </h3>
                 <p className="text-sm leading-relaxed text-foam-100/60">
-                  Jelajahi katalog peralatan — masker, fins, paket lengkap dan
+                  Jelajahi katalog peralatan - masker, fins, paket lengkap dan
                   lainnya siap menemanimu di petualangan berikutnya.
                 </p>
                 <a
@@ -337,21 +350,37 @@ export function CartDrawer() {
                   </div>
                   <p className="mb-4 text-[11px] leading-relaxed text-foam-100/50">
                     Sewa dihitung per hari × durasi yang dipilih. Tanpa biaya
-                    tersembunyi — deposit dan pengiriman, jika ada, selalu
+                    tersembunyi - deposit dan pengiriman, jika ada, selalu
                     ditampilkan di sini terlebih dahulu.
                   </p>
+                  <div className="mb-3">
+                    <label className="block text-[11px] font-semibold text-foam-100/70 mb-1">
+                      Nama Pemesan (Opsional)
+                    </label>
+                    <input
+                      type="text"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Masukkan nama kamu..."
+                      className="w-full rounded-xl border border-foam-50/15 bg-abyss-950/70 px-3.5 py-2 text-xs text-foam-50 placeholder:text-foam-100/35 focus:border-lagoon-400 focus:outline-none"
+                    />
+                  </div>
+
                   <button
                     onClick={handleCheckout}
                     disabled={checkoutState === "processing"}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-lagoon-400 py-3.5 text-sm font-bold text-abyss-950 transition-all duration-300 hover:bg-lagoon-300 hover:shadow-[0_0_30px_-8px_rgba(45,217,199,0.6)] disabled:opacity-70"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_0_30px_-8px_rgba(16,185,129,0.6)] disabled:opacity-70"
                   >
                     {checkoutState === "processing" ? (
                       <>
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-abyss-950/30 border-t-abyss-950" />
-                        Menyiapkan ringkasan…
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        Menyiapkan WhatsApp…
                       </>
                     ) : (
-                      "Selesaikan pemesanan — demo"
+                      <>
+                        <MessageCircle className="h-4 w-4" />
+                        Pesan Sekarang via WhatsApp
+                      </>
                     )}
                   </button>
                 </div>

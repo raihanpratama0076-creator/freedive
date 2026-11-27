@@ -27,10 +27,12 @@ export function GearProductCard({ product }: { product: GearProduct }) {
       quantity: 1,
     });
     toast.success(`${product.name} ditambahkan ke keranjang`, {
+      id: "cart-add",
+      duration: 2000,
       description:
         mode === "rent"
-          ? "Mode sewa — pilih tanggalmu di keranjang."
-          : "Mode beli — milikmu selamanya.",
+          ? "Mode sewa - pilih tanggalmu di keranjang."
+          : "Mode beli - milikmu selamanya.",
       action: { label: "Lihat keranjang", onClick: () => setOpen(true) },
     });
   };

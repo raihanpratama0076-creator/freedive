@@ -14,7 +14,7 @@ import { Bubbles } from "@/components/ocean/bubbles";
 const MISSIONS = [
   {
     title: "Menjadikan edukasi freediving lebih mudah diakses",
-    desc: "Program ramah pemula, jadwal fleksibel, dan instruktur berpengalaman — keindahan laut seharusnya dapat dinikmati semua orang.",
+    desc: "Program ramah pemula, jadwal fleksibel, dan instruktur berpengalaman - keindahan laut seharusnya dapat dinikmati semua orang.",
   },
   {
     title: "Membangun komunitas freediver yang solid",
@@ -83,7 +83,7 @@ function JoinDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
                   Selamat bergabung!
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-foam-100/70">
-                  Demo ini tidak mengirimkan data ke server — namun di klub sungguhan kamu akan menerima email sambutan dan undangan sesi kumpul berikutnya, {form.name.split(" ")[0]}.
+                  Demo ini tidak mengirimkan data ke server - namun di klub sungguhan kamu akan menerima email sambutan dan undangan sesi kumpul berikutnya, {form.name.split(" ")[0]}.
                 </p>
                 <button
                   onClick={onClose}
@@ -165,7 +165,6 @@ export function CommunitySection() {
           <div>
             <Reveal>
               <p className="mb-4 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300">
-                <span className="h-px w-10 bg-lagoon-300/70" />
                 EVERY DIVE
               </p>
               <h2 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-foam-50 sm:text-5xl">
@@ -180,7 +179,7 @@ export function CommunitySection() {
                 BAC berawal dari satu keresahan: memulai freediving sering kali
                 terasa rumit dan menegangkan. Kami percaya laut seharusnya
                 menyambut siapa saja, bukan menguji tanpa panduan. Karena itu
-                kami mendirikan klub yang selalu kami impikan — peralatan
+                kami mendirikan klub yang selalu kami impikan - peralatan
                 berkualitas yang siap digunakan, instruktur yang membimbing
                 dengan sabar, dan komunitas hangat yang selalu membuka pintu
                 untukmu.

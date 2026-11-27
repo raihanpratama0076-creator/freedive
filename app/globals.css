@@ -139,6 +139,8 @@
 
   body {
     @apply bg-abyss-950 text-foam-50 font-body antialiased;
+    background-image: radial-gradient(circle at 50% 0%, rgba(17, 94, 141, 0.14), transparent 55%),
+      linear-gradient(180deg, #020a12 0%, #041522 50%, #020a12 100%);
     overflow-x: hidden;
   }
 
@@ -329,19 +331,9 @@
   }
 }
 
-/* Subtle film grain for depth on dark sections */
+/* Clean section positioning (grain noise removed) */
 @utility grain {
   position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    z-index: 1;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
 }
 
 /* Gradient text for accent words */

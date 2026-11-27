@@ -11,19 +11,19 @@ export const SAFETY_PILLARS: SafetyPillar[] = [
     id: "never-alone",
     title: "Jangan Pernah Selam Sendirian",
     description:
-      "Ini adalah aturan nomor satu freediving. Blackout bisa terjadi tanpa peringatan — buddy yang siap di permukaan adalah satu-satunya perlindunganmu.",
+      "Ini adalah aturan nomor satu freediving. Blackout bisa terjadi tanpa peringatan - buddy yang siap di permukaan adalah satu-satunya perlindunganmu.",
   },
   {
     id: "buddy",
     title: "Sistem Buddy",
     description:
-      "Kamu dan buddy sepakat tentang sinyal, kedalaman target, dan prosedur darurat sebelum setiap selam. Satu selam, satu buddy — bergantian mengawasi.",
+      "Kamu dan buddy sepakat tentang sinyal, kedalaman target, dan prosedur darurat sebelum setiap selam. Satu selam, satu buddy - bergantian mengawasi.",
   },
   {
     id: "equalization",
     title: "Equalisasi & Postur",
     description:
-      "Equalisasi lebih awal dan sering saat descent. Postur streamline menjaga efisiensi dan keselamatan — jangan pernah memaksakan equalisasi.",
+      "Equalisasi lebih awal dan sering saat descent. Postur streamline menjaga efisiensi dan keselamatan - jangan pernah memaksakan equalisasi.",
   },
   {
     id: "recovery",
@@ -71,7 +71,7 @@ export const SAFETY_STEPS = [
     step: "01",
     title: "Periksa Peralatan",
     description:
-      "Inspeksi lengkap bersama buddy — masker, fins, weight belt, buoy, lanyard. Dilakukan setiap selam tanpa pengecualian.",
+      "Inspeksi lengkap bersama buddy - masker, fins, weight belt, buoy, lanyard. Dilakukan setiap selam tanpa pengecualian.",
     image: PHOTOS.buddy,
   },
   {
@@ -85,7 +85,7 @@ export const SAFETY_STEPS = [
     step: "03",
     title: "Jaga Buddy di Permukaan",
     description:
-      "Satu menyelam, satu mengawasi. Buddy siap di permukaan dengan mata di penyelam — siap beraksi dalam hitungan detik.",
+      "Satu menyelam, satu mengawasi. Buddy siap di permukaan dengan mata di penyelam - siap beraksi dalam hitungan detik.",
     image: PHOTOS.reef1,
   },
   {
@@ -98,4 +98,4 @@ export const SAFETY_STEPS = [
 ];
 
 export const SAFETY_NOTICE =
-  "Freediving memiliki risiko nyata termasuk blackout yang bisa terjadi tanpa peringatan. Panduan ini adalah ikhtisar, bukan pengganti pelatihan yang tepat — selalu belajar dan berlatih bersama instruktur kompeten dan ikuti standar pelatihan yang diakui.";
+  "Freediving memiliki risiko nyata termasuk blackout yang bisa terjadi tanpa peringatan. Panduan ini adalah ikhtisar, bukan pengganti pelatihan yang tepat - selalu belajar dan berlatih bersama instruktur kompeten dan ikuti standar pelatihan yang diakui.";

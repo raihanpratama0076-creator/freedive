@@ -111,7 +111,7 @@ function EventDialog({
       return;
     }
     setStatus("sending");
-    // Simulated registration — no backend (honest demo).
+    // Simulated registration - no backend (honest demo).
     setTimeout(() => {
       setStatus("sent");
       if (event) onRegistered(event.id);
@@ -234,7 +234,7 @@ function EventDialog({
                       Kamu sudah terdaftar!
                     </h4>
                     <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-foam-100/70">
-                      Hanya demo — tidak ada data yang dikirimkan. Kru kami
+                      Hanya demo - tidak ada data yang dikirimkan. Kru kami
                       biasanya akan mengonfirmasi tempatmu dan mengirimkan
                       briefing trip melalui email.
                     </p>
@@ -242,7 +242,7 @@ function EventDialog({
                 ) : (
                   <form onSubmit={submit} className="mt-6">
                     <p className="mb-3 text-[11px] font-bold tracking-[0.24em] text-foam-100/60">
-                      DAFTAR ACARA INI — DEMO
+                      DAFTAR ACARA INI - DEMO
                     </p>
                     <div className="grid gap-2.5 sm:grid-cols-[1fr_1fr_120px]">
                       <input
@@ -335,7 +335,6 @@ export function EventsSection() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
             <p className="mb-4 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300">
-              <span className="h-px w-10 bg-lagoon-300/70" />
               ACARA
             </p>
             <h2 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-foam-50 sm:text-5xl lg:text-6xl">
@@ -345,7 +344,7 @@ export function EventsSection() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-foam-100/70">
               Trip freediving, training camp, dan aksi konservasi yang layak
-              dinantikan. Jadwal dan kuota di bawah ini adalah data contoh —
+              dinantikan. Jadwal dan kuota di bawah ini adalah data contoh -
               bergabunglah dengan klub untuk mendapatkan info pertama saat
               jadwal resmi dibuka.
             </p>
@@ -391,6 +390,18 @@ export function EventsSection() {
         </div>
 
         {/* Editorial grid */}
+        {filtered.length === 0 ? (
+          <div className="mt-14 flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-foam-50/15 bg-abyss-900/40 px-6 py-16 text-center">
+            <CalendarDays className="h-8 w-8 text-lagoon-300/70" />
+            <p className="font-display text-lg font-bold text-foam-50">
+              Belum ada acara mendatang saat ini
+            </p>
+            <p className="max-w-md text-sm text-foam-100/65">
+              Jadwal trip dan training camp berikutnya sedang disiapkan.
+              Bergabunglah dengan komunitas untuk mendapatkan info pertama saat jadwal dibuka.
+            </p>
+          </div>
+        ) : (
         <motion.div
           key={`${level}-${category}`}
           variants={staggerParent(0.1)}
@@ -491,6 +502,7 @@ export function EventsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
+        )}
 
         {filtered.length === 0 && (
           <div className="mt-14 rounded-3xl border border-dashed border-foam-50/15 px-8 py-16 text-center">

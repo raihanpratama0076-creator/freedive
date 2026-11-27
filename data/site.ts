@@ -1,4 +1,4 @@
-/** Konfigurasi global situs — nav, kontak, sosial. */
+/** Konfigurasi global situs - nav, kontak, sosial. */
 
 export interface NavLink {
   label: string;
@@ -19,14 +19,14 @@ export const CONTACT = {
   email: "hello@blueabyss.",
   phone: "+62 812 0000 8888",
   address: "Jl. Pantai Selatan 08, Blue Harbor, Indonesia",
-  whatsapp: "+62 812 0000 8888",
+  whatsapp: "083112257705",
 };
 
 export const SOCIALS: { label: string; href: string; icon: string }[] = [
-  { label: "Instagram", href: "#", icon: "instagram" },
-  { label: "YouTube", href: "#", icon: "youtube" },
+  { label: "Instagram", href: "https://instagram.com/everydive.id", icon: "instagram" },
+  { label: "YouTube", href: "https://youtube.com/@BandungApneaCommunity", icon: "youtube" },
   { label: "Facebook", href: "#", icon: "facebook" },
-  { label: "TikTok", href: "#", icon: "music" },
+  { label: "TikTok", href: "https://tiktok.com/@everydive.id", icon: "music" },
 ];
 
 export const STATS = [

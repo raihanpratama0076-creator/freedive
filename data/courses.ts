@@ -14,7 +14,7 @@ export interface Course {
   description: string;
   requirements: string[];
   skills: string[];
-  /** Catatan sertifikasi — konten yang dapat dikonfigurasi, bukan klaim terverifikasi. */
+  /** Catatan sertifikasi - konten yang dapat dikonfigurasi, bukan klaim terverifikasi. */
   certification: string;
   featured?: boolean;
 }
@@ -31,11 +31,11 @@ export const COURSES: Course[] = [
     price: 650000,
     imageAlt: "Peserta freediving pertama kali berlatih menahan napas di kolam renang",
     description:
-      "Pengalaman pertamamu menyelam hanya dengan satu tarikan napas — tanpa pengalaman sebelumnya. Sesi santai di kolam dangkal bersama instruktur yang mendampingimu setiap saat.",
+      "Pengalaman pertamamu menyelam hanya dengan satu tarikan napas - tanpa pengalaman sebelumnya. Sesi santai di kolam dangkal bersama instruktur yang mendampingimu setiap saat.",
     requirements: [
       "Usia minimal 12 tahun",
       "Bisa berenang dasar",
-      "Kondisi kesehatan baik — isi kuesioner medis",
+      "Kondisi kesehatan baik - isi kuesioner medis",
     ],
     skills: [
       "Teknik pernapasan diafragma",
@@ -43,13 +43,13 @@ export const COURSES: Course[] = [
       "Relaksasi di dalam air",
       "Sinyal tangan dasar",
     ],
-    certification: "Sesi pengalaman — bukan kursus sertifikasi, dapat dilanjutkan ke AIDA 2.",
+    certification: "Sesi pengalaman - bukan kursus sertifikasi, dapat dilanjutkan ke AIDA 2.",
     featured: true,
   },
   {
     id: "aida2",
     image: COURSE_PHOTOS.beginner[1],
-    name: "AIDA 2 — Freediver",
+    name: "AIDA 2 - Freediver",
     level: "Beginner",
     duration: "3 hari · kolam + laut",
     location: "Kolam + Laut Terbuka",
@@ -82,7 +82,7 @@ export const COURSES: Course[] = [
     price: 450000,
     imageAlt: "Peserta latihan menahan napas statis di permukaan kolam dengan buddy mendampingi",
     description:
-      "Latihan khusus menahan napas statis di permukaan air. Ideal untuk membangun fondasi mental dan fisik sebelum mengikuti kursus penuh — cocok untuk semua usia.",
+      "Latihan khusus menahan napas statis di permukaan air. Ideal untuk membangun fondasi mental dan fisik sebelum mengikuti kursus penuh - cocok untuk semua usia.",
     requirements: [
       "Usia minimal 10 tahun",
       "Nyaman di air dangkal",
@@ -93,21 +93,21 @@ export const COURSES: Course[] = [
       "Mengenali kontraksi diafragma",
       "Prosedur buddy statis",
     ],
-    certification: "Sesi pengalaman — bukan kursus sertifikasi.",
+    certification: "Sesi pengalaman - bukan kursus sertifikasi.",
   },
 
   // ============ ADVANCED ============
   {
     id: "aida3",
     image: COURSE_PHOTOS.advanced[0],
-    name: "AIDA 3 — Advanced Freediver",
+    name: "AIDA 3 - Advanced Freediver",
     level: "Advanced",
     duration: "3 hari · 6 selam laut",
     location: "Laut Terbuka · Berbagai Lokasi",
     price: 4200000,
     imageAlt: "Advanced freediver menyelam vertikal ke kedalaman biru gelap",
     description:
-      "Langkah berikutnya: target kedalaman 24 m dan waktu statis 2:45. Enam selam laut yang membangun kepercayaan diri nyata — teknik freefall, mouthfill equalization, dan manajemen kontraksi.",
+      "Langkah berikutnya: target kedalaman 24 m dan waktu statis 2:45. Enam selam laut yang membangun kepercayaan diri nyata - teknik freefall, mouthfill equalization, dan manajemen kontraksi.",
     requirements: [
       "Sertifikasi AIDA 2 atau setara",
       "Minimal 20 selam terdokumentasi",
@@ -156,7 +156,7 @@ export const COURSES: Course[] = [
     price: 1900000,
     imageAlt: "Freediver menggunakan monofin dengan teknik tubuh bergelombang yang sempurna",
     description:
-      "Kuasai monofin — fin paling efisien dan elegan di dunia freediving. Sempurnakan teknik undulating body, dolphin kick, dan streamlining untuk kecepatan dan efisiensi maksimal.",
+      "Kuasai monofin - fin paling efisien dan elegan di dunia freediving. Sempurnakan teknik undulating body, dolphin kick, dan streamlining untuk kecepatan dan efisiensi maksimal.",
     requirements: [
       "Sertifikasi AIDA 2",
       "10+ selam terdokumentasi",
@@ -179,7 +179,7 @@ export const COURSES: Course[] = [
     price: 3800000,
     imageAlt: "Latihan penyelamatan freediving di permukaan dengan dua orang",
     description:
-      "Kursus paling penting dalam freediving. Pelajari cara mencegah masalah sebelum terjadi dan tangani situasi darurat seperti samba dan blackout dengan tenang dan terstruktur — sebagian besar freediver menyebutnya kursus favorit mereka.",
+      "Kursus paling penting dalam freediving. Pelajari cara mencegah masalah sebelum terjadi dan tangani situasi darurat seperti samba dan blackout dengan tenang dan terstruktur - sebagian besar freediver menyebutnya kursus favorit mereka.",
     requirements: [
       "Sertifikasi AIDA 2 atau setara",
       "Pelatihan pertolongan pertama dalam 24 bulan",

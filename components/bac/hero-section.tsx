@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, MapPin, ChevronDown } from "lucide-react";
 import { PHOTOS } from "@/data/images";
 import { Bubbles } from "@/components/ocean/bubbles";
@@ -39,18 +39,32 @@ function AnimatedWords({
   );
 }
 
+const HERO_SLIDES = [
+  { src: PHOTOS.hero, alt: PHOTOS.heroAlt },
+  { src: "/images/photos/deepwall.png", alt: "Penjelajahan dinding karang dalam" },
+  { src: "/images/photos/turtle.png", alt: "Berenang bersama penyu di laut terbuka" },
+  { src: "/images/photos/reef1.png", alt: "Terumbu karang tropis yang jernih" },
+  { src: "/images/photos/surface.png", alt: "Cahaya matahari menembus permukaan laut" },
+];
+
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
 
-  // Depth layers move at different speeds — background slowest
+  // Depth layers move at different speeds - background slowest
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.22]);
-  const midY = useTransform(scrollYProgress, [0, 1], ["0%", "55%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "38%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const hazeOpacity = useTransform(scrollYProgress, [0, 1], [0.35, 0.85]);
@@ -60,21 +74,32 @@ export function HeroSection() {
       ref={ref}
       id="home"
       className="relative flex min-h-[100svh] items-center overflow-hidden"
-      aria-label="EVERY DIVE  — masuki kedalaman biru"
+      aria-label="EVERY DIVE  - masuki kedalaman biru"
     >
-      {/* ── Layer 1: cinematic photo, slowest ── */}
+      {/* ── Layer 1: cinematic photo slideshow, slowest ── */}
       <motion.div
-        style={reduced ? undefined : { y: bgY, scale: bgScale }}
+        style={reduced ? undefined : { y: bgY }}
         className="absolute inset-0 will-change-transform"
       >
-        <Image
-          src={PHOTOS.hero}
-          alt={PHOTOS.heroAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={HERO_SLIDES[slideIdx].src}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={HERO_SLIDES[slideIdx].src}
+              alt={HERO_SLIDES[slideIdx].alt}
+              fill
+              priority={slideIdx === 0}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
       </motion.div>
 
       {/* ── Layer 2: underwater grading & vignette ── */}
@@ -90,23 +115,6 @@ export function HeroSection() {
       <Caustics intensity={0.8} />
       <Bubbles count={18} seed={7} />
       <MarineParticles density={46} />
-
-      {/* ── Layer 4: content, fastest parallax ── */}
-      <motion.div
-        style={reduced ? undefined : { y: midY }}
-        className="pointer-events-none absolute inset-0"
-      >
-        {/* oversized ghost word, editorial depth */}
-        <motion.span
-          aria-hidden="true"
-          initial={{ opacity: 0, x: 80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.4, duration: 1.6, ease: "easeOut" }}
-          className="font-display absolute -right-6 top-[16%] select-none text-[22vw] font-bold leading-none tracking-tighter text-stroke-foam opacity-[0.07] lg:text-[17vw]"
-        >
-          FUNDIVE
-        </motion.span>
-      </motion.div>
 
       <motion.div
         style={
@@ -134,8 +142,7 @@ export function HeroSection() {
             }}
             className="mb-6 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300 sm:text-xs"
           >
-            <span className="h-px w-10 bg-lagoon-300/70" />
-            SELAMI BATASMU
+            FUNDIVE
           </motion.p>
 
           {/* Heading */}

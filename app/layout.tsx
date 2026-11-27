@@ -16,7 +16,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "EVERY DIVE  — Selami Batasmu",
+  title: "EVERY DIVE  Selami Batasmu",
   description:
     "Belajar freediving, temukan peralatanmu, dan bergabung dengan komunitas yang hidup untuk laut. Kursus freediving premium, penjualan & sewa peralatan, ekspedisi dan konservasi laut oleh EVERY DIVE .",
   keywords: [

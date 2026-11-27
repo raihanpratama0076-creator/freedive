@@ -1,4 +1,4 @@
-/** Registri foto sentral — foto bawah laut sinematik.
+/** Registri foto sentral - foto bawah laut sinematik.
  *  Aset lokal di /public/images/photos (dapat diganti). */
 
 const P = (f: string) => `/images/photos/${f}`;

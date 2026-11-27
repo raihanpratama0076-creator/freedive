@@ -55,7 +55,7 @@ function PreDiveChecklist() {
             Daftar Periksa Pre-Dive
           </h3>
           <p className="mt-1.5 text-sm text-foam-100/60">
-            Ketuk setiap item saat kamu bersiap — jadikan ritual, setiap penyelaman.
+            Ketuk setiap item saat kamu bersiap - jadikan ritual, setiap penyelaman.
           </p>
         </div>
         <div className="text-right">
@@ -79,7 +79,7 @@ function PreDiveChecklist() {
           animate={{ opacity: 1, y: 0 }}
           className="mt-4 rounded-xl border border-lagoon-300/30 bg-lagoon-400/10 px-4 py-3 text-center text-sm font-bold text-lagoon-200"
         >
-          Semua beres — kamu siap menyelam. Selamat menikmati!
+          Semua beres - kamu siap menyelam. Selamat menikmati!
         </motion.p>
       )}
 
@@ -144,7 +144,6 @@ export function SafetySection() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal variants={fadeUp}>
             <p className="mb-4 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300">
-              <span className="h-px w-10 bg-lagoon-300/70" />
               KESELAMATAN
             </p>
             <h2 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-foam-50 sm:text-5xl lg:text-6xl">
@@ -153,7 +152,7 @@ export function SafetySection() {
               <span className="text-gradient-lagoon">Selam aman.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-foam-100/70">
-              Freediver hebat tidak bergantung pada keberuntungan — mereka
+              Freediver hebat tidak bergantung pada keberuntungan - mereka
               berdisiplin. Ini adalah enam pilar yang kami latih di setiap kursus
               dan setiap trip, prinsip yang sama yang dijalani instruktur kami di
               kedalaman.
@@ -193,7 +192,7 @@ export function SafetySection() {
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <p className="text-[12.5px] font-semibold leading-snug text-foam-100/90">
-                Setiap penyelaman BAC selalu diawali dengan buddy check menyeluruh — tanpa pengecualian, apa pun level sertifikasimu.
+                Setiap penyelaman BAC selalu diawali dengan buddy check menyeluruh - tanpa pengecualian, apa pun level sertifikasimu.
               </p>
             </motion.div>
           </Reveal>

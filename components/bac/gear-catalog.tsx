@@ -193,10 +193,12 @@ function ProductDetailModal({
       quantity: 1,
     });
     toast.success(`${product.name} ditambahkan ke keranjang`, {
+      id: "cart-add",
+      duration: 2000,
       description:
         mode === "rent"
-          ? "Mode sewa — tentukan tanggalmu di keranjang."
-          : "Mode beli — milikmu selamanya.",
+          ? "Mode sewa - tentukan tanggalmu di keranjang."
+          : "Mode beli - milikmu selamanya.",
       action: { label: "Lihat keranjang", onClick: () => setOpen(true) },
     });
     onClose();
@@ -361,7 +363,9 @@ export function GearCatalog() {
       quantity: 1,
     });
     toast.success(`${p.name} ditambahkan ke keranjang`, {
-      description: "Item ditambahkan — kamu bisa beralih ke sewa di keranjang.",
+      id: "cart-add",
+      duration: 2000,
+      description: "Item ditambahkan kamu bisa beralih ke sewa di keranjang.",
       action: { label: "Lihat keranjang", onClick: () => setOpenCart(true) },
     });
   };
@@ -413,14 +417,13 @@ export function GearCatalog() {
         {/* Section Header */}
         <Reveal className="max-w-3xl">
           <p className="mb-4 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300">
-            <span className="h-px w-10 bg-lagoon-300/70" />
             KATALOG PERALATAN
           </p>
           <h2 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-foam-50 sm:text-5xl lg:text-6xl">
             Peralatan <span className="text-gradient-lagoon">freediving.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-foam-100/70">
-            Beli sekali atau sewa per hari — setiap peralatan dirawat secara
+            Beli sekali atau sewa per hari - setiap peralatan dirawat secara
             profesional, disesuaikan oleh kru kami, dan siap untuk penyelaman
             berikutnya.
           </p>
@@ -433,7 +436,7 @@ export function GearCatalog() {
               Paket Starter Pilihan
             </h3>
             <span className="text-xs text-lagoon-300/80">
-              Beli atau sewa — siap pakai
+              Beli atau sewa - siap pakai
             </span>
           </div>
           <PackageSelector />
@@ -579,7 +582,7 @@ export function GearCatalog() {
               </span>
             </div>
 
-            {/* Cards Grid — 2 columns matching the reference screenshot */}
+            {/* Cards Grid - 2 columns matching the reference screenshot */}
             {filtered.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <AnimatePresence mode="popLayout">
@@ -655,7 +658,7 @@ export function GearCatalog() {
                           title="Tambah ke keranjang"
                           aria-label={`Tambah ${product.name} ke keranjang`}
                         >
-                          <Plus className="h-4 w-4" strokeWidth={2.2} />
+                          <Plus className="h-4 w-4 stroke-[2.2]" />
                         </button>
                       </div>
                     </motion.article>

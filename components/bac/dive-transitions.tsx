@@ -23,7 +23,7 @@ export function ScrollProgress() {
 }
 
 /**
- * "Ascending to the surface" — dark ocean transition with
+ * "Ascending to the surface" - dark ocean transition with
  * rising bubbles and glowing horizon line.
  */
 export function AscendTransition() {
@@ -35,8 +35,6 @@ export function AscendTransition() {
       <div className="absolute inset-0 bg-gradient-to-b from-abyss-900 via-ocean-950/60 to-abyss-950" />
       {/* sun glow at the surface line */}
       <div className="absolute inset-x-1/4 bottom-0 h-24 rounded-[100%] bg-lagoon-400/10 blur-3xl" />
-      {/* horizon line */}
-      <div className="absolute inset-x-0 bottom-6 h-px bg-gradient-to-r from-transparent via-lagoon-300/30 to-transparent" />
       {/* depth ticks */}
       <div className="absolute bottom-4 right-6 flex flex-col items-end gap-1.5 opacity-50">
         {[40, 30, 20, 10].map((m) => (
@@ -73,7 +71,7 @@ export function AscendTransition() {
 }
 
 /**
- * "Descending" — deep section transition sinking into the deep with
+ * "Descending" - deep section transition sinking into the deep with
  * slow drifting particles.
  */
 export function DescendTransition() {

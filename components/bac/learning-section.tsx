@@ -21,6 +21,8 @@ import { toast } from "sonner";
 import { useEscapeKey } from "@/lib/use-escape-key";
 import { Bubbles } from "@/components/ocean/bubbles";
 import { Reveal } from "@/components/ocean/reveal";
+import { buildCourseBookingWhatsAppUrl } from "@/lib/whatsapp";
+import { MessageCircle } from "lucide-react";
 
 type Tab = CourseLevel;
 
@@ -59,9 +61,20 @@ function CourseDialog({
       });
       return;
     }
+    if (!course) return;
+
     setStatus("sending");
-    // Simulated booking — no backend connected (honest demo).
-    setTimeout(() => setStatus("sent"), 1200);
+    setTimeout(() => {
+      const waUrl = buildCourseBookingWhatsAppUrl({
+        course,
+        name: form.name,
+        email: form.email,
+        date: form.date,
+      });
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      setStatus("sent");
+      toast.success("Membuka WhatsApp untuk konfirmasi jadwal kursus!");
+    }, 600);
   };
 
   return (
@@ -166,16 +179,36 @@ function CourseDialog({
                 </p>
 
                 {status === "sent" ? (
-                  <div className="mt-6 rounded-2xl border border-lagoon-300/30 bg-lagoon-400/10 p-5 text-center">
-                    <BadgeCheck className="mx-auto h-9 w-9 text-lagoon-300" />
+                  <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
+                    <MessageCircle className="mx-auto h-9 w-9 text-emerald-400" />
                     <h4 className="mt-2 font-display text-xl font-bold text-foam-50">
-                      Permintaan terkirim!
+                      Pendaftaran Terbuka di WhatsApp!
                     </h4>
                     <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-foam-100/70">
-                      Ini adalah pendaftaran demo — tidak ada data yang dikirimkan. Tim kami
-                      biasanya akan menghubungi dalam waktu 24 jam untuk mengonfirmasi jadwal
-                      {form.date ? ` ${form.date}` : ""} kamu.
+                      Data pendaftaran kursus <strong className="text-foam-50">{course.name}</strong> untuk jadwal {form.date ? ` ${form.date}` : ""} telah dikirimkan ke tim kami melalui WhatsApp.
                     </p>
+                    <div className="mt-4 flex flex-col gap-2">
+                      <a
+                        href={buildCourseBookingWhatsAppUrl({
+                          course,
+                          name: form.name,
+                          email: form.email,
+                          date: form.date,
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-400"
+                      >
+                        <MessageCircle className="h-4 w-4" /> Buka WhatsApp Lagi
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setStatus("idle")}
+                        className="rounded-full border border-foam-50/20 px-4 py-2 text-xs font-semibold text-foam-100/75 hover:bg-foam-50/10"
+                      >
+                        Daftar Tanggal Lain
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={submit} className="mt-6">
@@ -220,17 +253,17 @@ function CourseDialog({
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-full bg-lagoon-400 py-3.5 text-sm font-bold text-abyss-950 transition-all hover:bg-lagoon-300 disabled:opacity-70"
+                      className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 py-3.5 text-sm font-bold text-white transition-all hover:bg-emerald-400 hover:shadow-[0_0_30px_-8px_rgba(16,185,129,0.6)] disabled:opacity-70"
                     >
                       {status === "sending" ? (
                         <>
-                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-abyss-950/30 border-t-abyss-950" />
-                          Mengirim permintaan…
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                          Menyiapkan WhatsApp…
                         </>
                       ) : (
                         <>
-                          <CalendarCheck className="h-4 w-4" />
-                          Ajukan Pendaftaran — demo
+                          <MessageCircle className="h-4 w-4" />
+                          Daftar Sekarang via WhatsApp
                         </>
                       )}
                     </button>
@@ -350,7 +383,6 @@ export function LearningSection() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
             <p className="mb-4 flex items-center gap-3 text-[11px] font-bold tracking-[0.42em] text-lagoon-300">
-              <span className="h-px w-10 bg-lagoon-300/70" />
               BELAJAR
             </p>
             <h2 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-foam-50 sm:text-5xl lg:text-6xl">
@@ -360,7 +392,7 @@ export function LearningSection() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-foam-100/70">
               Baik ini penyelaman pertamamu maupun ekspedisi kelima puluhmu, ada
-              program yang dirancang untuk levelmu — dibimbing oleh instruktur
+              program yang dirancang untuk levelmu - dibimbing oleh instruktur
               yang mengutamakan keselamatan dan ketenangan secara seimbang.
             </p>
           </Reveal>
@@ -418,7 +450,7 @@ export function LearningSection() {
         <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-foam-50/10 bg-abyss-850/50 px-6 py-5">
           <p className="flex items-start gap-3 text-sm text-foam-100/70">
             <Info className="mt-0.5 h-4.5 w-4.5 shrink-0 text-lagoon-300" />
-            Pernyataan sertifikasi mengacu pada pelatihan yang selaras dengan standar internasional (AIDA) — afiliasi resmi dapat disesuaikan per lokasi dan selalu dikonfirmasi sebelum Anda mendaftar.
+            Pernyataan sertifikasi mengacu pada pelatihan yang selaras dengan standar internasional (AIDA) - afiliasi resmi dapat disesuaikan per lokasi dan selalu dikonfirmasi sebelum Anda mendaftar.
           </p>
           <a
             href="#faq"
